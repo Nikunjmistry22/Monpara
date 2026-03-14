@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monpara Farsan & Sweets — Authentic Gujarati Snacks, Mumbai</title>
+  <meta name="description" content="Authentic Gujarati Farsan & Sweets in Mumbai. Fresh daily. Established tradition of taste." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0a0805;
+      --deep:     #110e08;
+      --surface:  #1a1509;
+      --card:     #201a0d;
+      --border:   #2e2515;
+      --gold:     #c9963a;
+      --gold-lt:  #e5b95a;
+      --gold-pale:#f7e8b8;
+      --cream:    #f5ead8;
+      --red:      #c0392b;
+      --text:     #e8d8b8;
+      --muted:    #9a8a6a;
+      --white:    #fff8ee;
+      --r:        12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: .35;
+    }
+
+    /* ════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1rem, 4vw, 3rem);
+      height: 72px;
+      background: rgba(10,8,5,0);
+      backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: all .4s ease;
+    }
+    nav.scrolled {
+      background: rgba(10,8,5,.92);
+      backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(201,150,58,.4));
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .nav-logo-text span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+      letter-spacing: .03em;
+    }
+    .nav-logo-text span:last-child {
+      font-size: .65rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(.75rem, 2vw, 2rem);
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: .45rem 1.1rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-lt) !important; transform: scale(1.04); }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(10,8,5,.97);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+      flex-direction: column;
+      padding: 1.5rem 2rem;
+      gap: 1.25rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color .2s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ════════════════════════════════════
+       HERO
+    ════════════════════════════════════ */
+    #home {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,150,58,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(192,57,43,.08) 0%, transparent 60%),
+        linear-gradient(160deg, #0a0805 0%, #110e08 50%, #0f0a05 100%);
+    }
+
+    /* Decorative gold lines */
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-deco svg {
+      position: absolute;
+      opacity: .12;
+    }
+    .hero-deco svg:first-child { top: -10%; right: -5%; width: 55vw; max-width: 700px; }
+    .hero-deco svg:last-child { bottom: -10%; left: -5%; width: 40vw; max-width: 500px; transform: rotate(180deg); }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(6rem, 12vh, 10rem) clamp(1.5rem, 6vw, 5rem) clamp(4rem, 8vh, 6rem);
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .8s .2s ease forwards;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      flex: 1 1 auto;
+      max-width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-eyebrow span {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: .75rem;
+      opacity: 0;
+      animation: fadeUp .9s .35s ease forwards;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp .9s .5s ease forwards;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp .9s .65s ease forwards;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .35rem .85rem;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      color: var(--muted);
+      background: rgba(255,255,255,.025);
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .9s .8s ease forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1.8rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 24px rgba(201,150,58,.3);
+    }
+    .btn-primary:hover {
+      background: var(--gold-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(201,150,58,.45);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1.8rem;
+      background: transparent;
+      color: var(--text);
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      text-decoration: none;
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold-lt);
+      transform: translateY(-2px);
+    }
+
+    /* Floating food orb */
+    .hero-orb {
+      position: absolute;
+      right: clamp(2rem, 8vw, 8rem);
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(240px, 35vw, 480px);
+      height: clamp(240px, 35vw, 480px);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(201,150,58,.25);
+      box-shadow:
+        0 0 0 12px rgba(201,150,58,.04),
+        0 0 0 24px rgba(201,150,58,.02),
+        0 24px 80px rgba(0,0,0,.6);
+      animation: floatOrb 6s ease-in-out infinite;
+      z-index: 2;
+    }
+    .hero-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.9) saturate(1.1);
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(-50%) translateY(0); }
+      50% { transform: translateY(-50%) translateY(-16px); }
+    }
+
+    /* ════════════════════════════════════
+       SECTION COMMONS
+    ════════════════════════════════════ */
+    section { padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem); }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .section-label span {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: .5rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold-lt); }
+
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    /* ════════════════════════════════════
+       DIVIDER
+    ════════════════════════════════════ */
+    .gold-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .3;
+      margin: 0;
+    }
+
+    /* ════════════════════════════════════
+       STATS STRIP
+    ════════════════════════════════════ */
+    .stats-strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.75rem clamp(1.25rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: .25rem;
+      padding: .5rem 0;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+    }
+    .stat-label {
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ════════════════════════════════════
+       MENU SECTION
+    ════════════════════════════════════ */
+    #menu { background: var(--deep); }
+
+    .menu-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .menu-note {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .72rem;
+      color: var(--muted);
+      background: rgba(201,150,58,.06);
+      border: 1px solid rgba(201,150,58,.15);
+      padding: .5rem 1rem;
+      border-radius: 6px;
+    }
+    .menu-note svg { flex-shrink: 0; }
+
+    /* Category tabs */
+    .cat-tabs {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .cat-tab {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .5rem 1.1rem;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .cat-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .cat-tab.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--black);
+      font-weight: 600;
+    }
+    .cat-tab .tab-emoji { font-size: .9rem; }
+
+    /* Category section */
+    .cat-section { display: none; }
+    .cat-section.active { display: block; }
+
+    .cat-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Sunday badge */
+    .sunday-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(192,57,43,.12);
+      border: 1px solid rgba(192,57,43,.3);
+      color: #e07060;
+      padding: .4rem 1rem;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      background: var(--border);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem 1.25rem;
+      background: var(--card);
+      transition: background .2s;
+    }
+    .menu-item:hover { background: #271f10; }
+
+    .item-info { flex: 1; min-width: 0; }
+    .item-name {
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-unit {
+      font-size: .68rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .item-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+    .price-amt {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-lt);
+    }
+    .price-amt::before { content: '₹'; font-size: .8rem; vertical-align: super; line-height: 0; }
+
+    /* ════════════════════════════════════
+       OUR STORY
+    ════════════════════════════════════ */
+    #story {
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      #story { grid-template-columns: 1fr; }
+    }
+
+    .story-img-wrap {
+      position: relative;
+    }
+    .story-img-frame {
+      position: relative;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .story-img-frame img {
+      width: 100%;
+      height: clamp(300px, 40vw, 520px);
+      object-fit: cover;
+      display: block;
+      filter: brightness(.85) saturate(.9);
+    }
+    .story-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,8,5,.7) 0%, transparent 50%);
+    }
+    .story-img-caption {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+    }
+    .story-img-caption p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--cream);
+    }
+
+    .story-deco-card {
+      position: absolute;
+      top: -1rem;
+      right: -1rem;
+      background: var(--gold);
+      color: var(--black);
+      padding: .75rem 1.1rem;
+      border-radius: 8px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(201,150,58,.4);
+    }
+
+    .story-body p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      opacity: .85;
+    }
+
+    .story-values {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+    }
+    .value-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(201,150,58,.1);
+      border: 1px solid rgba(201,150,58,.2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: .9rem;
+    }
+    .value-text h4 {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--gold-pale);
+      margin-bottom: .15rem;
+    }
+    .value-text p {
+      font-size: .75rem;
+      color: var(--muted);
+      margin: 0 !important;
+      line-height: 1.5;
+      font-style: normal !important;
+      font-family: 'DM Sans', sans-serif !important;
+    }
+
+    /* ════════════════════════════════════
+       GALLERY
+    ════════════════════════════════════ */
+    #gallery { background: var(--surface); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 8px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.8) saturate(.9);
+      transition: transform .5s ease, filter .4s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.07);
+      filter: brightness(.95) saturate(1.1);
+    }
+
+    .gi-1 { grid-column: 1 / 5; grid-row: 1 / 3; }
+    .gi-2 { grid-column: 5 / 9; grid-row: 1 / 2; }
+    .gi-3 { grid-column: 9 / 13; grid-row: 1 / 2; }
+    .gi-4 { grid-column: 5 / 8; grid-row: 2 / 3; }
+    .gi-5 { grid-column: 8 / 13; grid-row: 2 / 3; }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 160px);
+      }
+      .gi-1 { grid-column: 1 / 3; grid-row: 1 / 2; }
+      .gi-2 { grid-column: 1 / 2; grid-row: 2 / 3; }
+      .gi-3 { grid-column: 2 / 3; grid-row: 2 / 3; }
+      .gi-4 { grid-column: 1 / 2; grid-row: 3 / 4; }
+      .gi-5 { grid-column: 2 / 3; grid-row: 3 / 4; }
+    }
+
+    /* ════════════════════════════════════
+       CONTACT
+    ════════════════════════════════════ */
+    #contact { background: var(--deep); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color .25s, transform .2s;
+    }
+    .contact-card:hover {
+      border-color: rgba(201,150,58,.35);
+      transform: translateX(4px);
+    }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(201,150,58,.1);
+      border: 1px solid rgba(201,150,58,.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .contact-card h4 {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .3rem;
+    }
+    .contact-card p, .contact-card a {
+      font-size: .9rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .contact-card a:hover { color: var(--gold-lt); }
+
+    .contact-actions { display: flex; flex-direction: column; gap: .75rem; margin-top: .5rem; }
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: 1rem 1.5rem;
+      background: #25D366;
+      color: white;
+      font-size: .9rem;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 20px rgba(37,211,102,.25);
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,211,102,.4);
+    }
+
+    .btn-directions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: 1rem 1.5rem;
+      background: var(--card);
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-directions:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Map embed */
+    .map-wrap {
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 100%;
+      min-height: 300px;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: invert(.85) hue-rotate(180deg) saturate(.7);
+      border: none;
+    }
+
+    /* ════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════ */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem clamp(1.25rem, 5vw, 4rem) 1.5rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .footer-brand img { height: 40px; width: 40px; object-fit: contain; }
+    .footer-brand p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+    }
+    .footer-brand small {
+      display: block;
+      font-size: .65rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: .78rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      text-align: center;
+      font-size: .68rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ════════════════════════════════════
+       FLOATING WHATSAPP
+    ════════════════════════════════════ */
+    .fab-whatsapp {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: #25D366;
+      color: white;
+      padding: .75rem 1.25rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 600;
+      box-shadow: 0 4px 24px rgba(37,211,102,.4);
+      transition: transform .25s, box-shadow .25s;
+      animation: fabPulse 3s ease-in-out infinite;
+    }
+    .fab-whatsapp:hover {
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 8px 36px rgba(37,211,102,.55);
+      animation: none;
+    }
+    .fab-label { white-space: nowrap; }
+    @media (max-width: 480px) {
+      .fab-label { display: none; }
+      .fab-whatsapp { padding: .85rem; border-radius: 50%; }
+    }
+
+    @keyframes fabPulse {
+      0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,.4); }
+      50% { box-shadow: 0 4px 36px rgba(37,211,102,.65), 0 0 0 8px rgba(37,211,102,.08); }
+    }
+
+    /* ════════════════════════════════════
+       SCROLL ANIMATIONS
+    ════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-orb { display: none; }
+      .hero-content { max-width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-right: 1px solid var(--border); }
+    }
+
+    /* Loading skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--card) 25%, var(--border) 50%, var(--card) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">
+      <img src="https://i.imgur.com/hcEJJ4J.png" alt="Monpara Logo" onerror="this.style.display='none'" />
+      <div class="nav-logo-text">
+        <span>Monpara</span>
+        <span>Farsan &amp; Sweets</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact" class="nav-cta">Order Now</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" onclick="closeMobileNav()">Home</a>
+    <a href="#menu" onclick="closeMobileNav()">Menu</a>
+    <a href="#story" onclick="closeMobileNav()">Our Story</a>
+    <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact & Order</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-deco">
+      <!-- Mandala-like SVG deco -->
+      <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="300" cy="300" r="290" stroke="#c9963a" stroke-width=".5"/>
+        <circle cx="300" cy="300" r="240" stroke="#c9963a" stroke-width=".3"/>
+        <circle cx="300" cy="300" r="180" stroke="#c9963a" stroke-width=".5"/>
+        <circle cx="300" cy="300" r="120" stroke="#c9963a" stroke-width=".3"/>
+        <line x1="10" y1="300" x2="590" y2="300" stroke="#c9963a" stroke-width=".3"/>
+        <line x1="300" y1="10" x2="300" y2="590" stroke="#c9963a" stroke-width=".3"/>
+        <line x1="95" y1="95" x2="505" y2="505" stroke="#c9963a" stroke-width=".3"/>
+        <line x1="505" y1="95" x2="95" y2="505" stroke="#c9963a" stroke-width=".3"/>
+      </svg>
+      <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="300" cy="300" r="290" stroke="#c9963a" stroke-width=".5"/>
+        <circle cx="300" cy="300" r="180" stroke="#c9963a" stroke-width=".3"/>
+        <circle cx="300" cy="300" r="80" stroke="#c9963a" stroke-width=".5"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span>Mumbai's Finest Gujarati Flavours</span>
+      </div>
+      <h1>Monpara<br/><em>Farsan &amp; Sweets</em></h1>
+      <p class="hero-sub">Authentic taste, made fresh every single day — since generations.</p>
+
+      <div class="hero-badges">
+        <div class="badge"><div class="badge-dot"></div>Made Fresh Daily</div>
+        <div class="badge"><div class="badge-dot"></div>Charni Road, Mumbai</div>
+        <div class="badge"><div class="badge-dot"></div>Open 8 AM – 10 PM</div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/></svg>
+          View Menu
+        </a>
+        <a href="https://wa.me/919869696972?text=Hi%20Monpara!%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          WhatsApp Order
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-orb">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&q=80" alt="Gujarati Farsan" />
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <div class="stats-strip">
+    <div class="stat reveal"><div class="stat-num">40+</div><div class="stat-label">Years of Taste</div></div>
+    <div class="stat reveal reveal-delay-1"><div class="stat-num">80+</div><div class="stat-label">Farsan Varieties</div></div>
+    <div class="stat reveal reveal-delay-2"><div class="stat-num">100%</div><div class="stat-label">Fresh Daily</div></div>
+    <div class="stat reveal reveal-delay-3"><div class="stat-num">1000+</div><div class="stat-label">Happy Families</div></div>
+  </div>
+
+  <!-- ── MENU ── -->
+  <section id="menu">
+    <div class="menu-header reveal">
+      <div>
+        <div class="section-label"><span>What We Make</span></div>
+        <h2 class="section-title">Our <em>Menu</em></h2>
+        <p class="section-sub">Prices at the shop — no delivery commission, just pure value.</p>
+      </div>
+      <div class="menu-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9963a" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Prices may differ on Zomato/Swiggy due to platform fees
+      </div>
+    </div>
+
+    <div class="cat-tabs reveal" id="catTabs"></div>
+    <div id="menuSections">
+      <div style="padding:3rem;text-align:center;color:var(--muted);">
+        <div class="skeleton" style="height:20px;width:60%;margin:0 auto 1rem;"></div>
+        <div class="skeleton" style="height:14px;width:40%;margin:0 auto;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STORY ── -->
+  <section id="story">
+    <div class="story-img-wrap reveal">
+      <div class="story-img-frame">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&q=80" alt="Monpara Shop" />
+        <div class="story-img-overlay"></div>
+        <div class="story-img-caption">
+          <p>"A legacy built on honest ingredients and genuine love for food."</p>
+        </div>
+      </div>
+      <div class="story-deco-card">Est. Generations Ago</div>
+    </div>
+
+    <div class="story-body">
+      <div class="section-label reveal"><span>Our Story</span></div>
+      <h2 class="section-title reveal">A <em>Legacy</em> of Taste</h2>
+      <p class="section-sub reveal">Rooted in Gujarat, thriving in Mumbai.</p>
+
+      <p class="reveal reveal-delay-1">For generations, the Monpara family has been crafting authentic Gujarati farsan and sweets from the heart of Mumbai. What began as a humble family tradition has grown into a beloved destination for snack lovers across the city.</p>
+      <p class="reveal reveal-delay-2">Every piece of Ghathiya, every Khaman Dhokala, every Kachori that leaves our kitchen is made the same way it always has been — with fresh ingredients, time-honoured recipes, and a pride in quality that no shortcut can replace.</p>
+
+      <div class="story-values reveal reveal-delay-3">
+        <div class="value-item">
+          <div class="value-icon">🌿</div>
+          <div class="value-text">
+            <h4>Fresh Every Day</h4>
+            <p>We make our farsan fresh daily — no preservatives, no compromise.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">👨‍👩‍👧‍👦</div>
+          <div class="value-text">
+            <h4>Family-Run</h4>
+            <p>A family business with family values — quality you can taste.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🏅</div>
+          <div class="value-text">
+            <h4>Authentic Recipes</h4>
+            <p>Traditional Gujarati techniques passed down through generations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section id="gallery">
+    <div class="section-label reveal"><span>Our Creations</span></div>
+    <h2 class="section-title reveal">Photo <em>Gallery</em></h2>
+    <p class="section-sub reveal" style="margin-bottom:2rem">A feast for the eyes before the palate.</p>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gi-1">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&q=80" alt="Farsan Mix" />
+      </div>
+      <div class="gallery-item gi-2">
+        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=600&q=80" alt="Dhokala" />
+      </div>
+      <div class="gallery-item gi-3">
+        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=80" alt="Sweets" />
+      </div>
+      <div class="gallery-item gi-4">
+        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=500&q=80" alt="Khakhra" />
+      </div>
+      <div class="gallery-item gi-5">
+        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=700&q=80" alt="Samosa" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="section-label reveal"><span>Visit Us</span></div>
+    <h2 class="section-title reveal">Get In <em>Touch</em></h2>
+    <p class="section-sub reveal">Come visit, call, or WhatsApp your order.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-card reveal">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>Monpara Farsan Sweets<br/>Near Charni Road, Mumbai</p>
+          </div>
+        </div>
+        <div class="contact-card reveal reveal-delay-1">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <a href="tel:+919869696972">+91 98696 96972</a>
+          </div>
+        </div>
+        <div class="contact-card reveal reveal-delay-2">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Hours</h4>
+            <p>Monday – Sunday<br/>8:00 AM – 10:00 PM</p>
+          </div>
+        </div>
+
+        <div class="contact-actions reveal reveal-delay-3">
+          <a href="https://wa.me/919869696972?text=Hi%20Monpara!%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="btn-whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Order on WhatsApp
+          </a>
+          <a href="https://maps.app.goo.gl/monpara" target="_blank" class="btn-directions">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <div class="map-wrap reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.3844808563866!2d72.82!3d18.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7ce6357af6c3d%3A0xfb4e1e2b2d4e89a!2sMonpara%20Farsan%20Sweets!5e0!3m2!1sen!2sin!4v1699000000000"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Monpara Location">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="https://i.imgur.com/hcEJJ4J.png" alt="Logo" onerror="this.style.display='none'" />
+        <div>
+          <p>Monpara Farsan &amp; Sweets</p>
+          <small>Authentic Gujarati Taste · Mumbai</small>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2025 Monpara Farsan &amp; Sweets, Mumbai. Made with ♥ in Mumbai.</p>
+  </footer>
+
+  <!-- ── FLOATING WHATSAPP ── -->
+  <a href="https://wa.me/919869696972?text=Hi%20Monpara!%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="fab-whatsapp" aria-label="Order on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    <span class="fab-label">Order via WhatsApp</span>
+  </a>
+
+  <script>
+    // ── MENU DATA (loads from inline JSON — swap for fetch('/menu.json') in production) ──
+    const MENU_DATA = {"categories":[{"id":"farsan","name":"Farsan","emoji":"🥨","description":"Freshly made Gujarati savoury snacks","items":[{"id":"jalebi","name":"Jalebi","price":480,"unit":"per kg","available":true},{"id":"bhavanagri_ghathiya","name":"Bhavanagri Ghathiya","price":480,"unit":"per kg","available":true},{"id":"makhanaya_ghathiya","name":"Makhanaya Ghathiya","price":480,"unit":"per kg","available":true},{"id":"fafada_ghathiya","name":"Fafada Ghathiya","price":480,"unit":"per kg","available":true},{"id":"vanela_ghathiya","name":"Vanela Ghathiya","price":480,"unit":"per kg","available":true},{"id":"teekha_ghathiya","name":"Teekha Ghathiya","price":480,"unit":"per kg","available":true},{"id":"papadi","name":"Papadi","price":480,"unit":"per kg","available":true},{"id":"nylone_sev","name":"Nylone Sev","price":480,"unit":"per kg","available":true},{"id":"medium_sev","name":"Medium Sev","price":480,"unit":"per kg","available":true},{"id":"teekha_sev","name":"Teekha Sev","price":480,"unit":"per kg","available":true},{"id":"salted_bundi","name":"Salted Bundi","price":480,"unit":"per kg","available":true},{"id":"sweet_bundi","name":"Sweet Bundi","price":480,"unit":"per kg","available":true},{"id":"masala_bundi","name":"Masala Bundi","price":480,"unit":"per kg","available":true},{"id":"nadiyadi_bhusu","name":"Nadiyadi Bhusu","price":480,"unit":"per kg","available":true},{"id":"manglori_bhusu","name":"Manglori Bhusu","price":480,"unit":"per kg","available":true},{"id":"pakwan","name":"Pakwan","price":480,"unit":"per kg","available":true},{"id":"diet_chevda","name":"Diet Chevda","price":480,"unit":"per kg","available":true},{"id":"corn_chevda","name":"Corn Chevda","price":480,"unit":"per kg","available":true},{"id":"farari_chevda","name":"Farari Chevda","price":480,"unit":"per kg","available":true},{"id":"mix_farsan","name":"Mix Farsan","price":480,"unit":"per kg","available":true},{"id":"chana_jor","name":"Chana Jor","price":480,"unit":"per kg","available":true},{"id":"big_chana_jor","name":"Big Chana Jor","price":480,"unit":"per kg","available":true},{"id":"sp_mix_farsan","name":"SP Mix Farsan","price":480,"unit":"per kg","available":true},{"id":"chana_dal","name":"Chana Dal","price":480,"unit":"per kg","available":true},{"id":"mung_dal","name":"Mung Dal","price":480,"unit":"per kg","available":true},{"id":"jeera_puri","name":"Jeera Puri","price":480,"unit":"per kg","available":true},{"id":"methi_puri","name":"Methi Puri","price":480,"unit":"per kg","available":true},{"id":"bhel_puri","name":"Bhel Puri","price":480,"unit":"per kg","available":true},{"id":"bhakarwadi","name":"Bhakarwadi","price":480,"unit":"per kg","available":true},{"id":"patice","name":"Patice","price":480,"unit":"per kg","available":true},{"id":"kachori","name":"Kachori","price":480,"unit":"per kg","available":true},{"id":"patti_samosa","name":"Patti Samosa","price":480,"unit":"per kg","available":true},{"id":"chinese_samosa","name":"Chinese Samosa","price":480,"unit":"per kg","available":true},{"id":"masala_chakli","name":"Masala Chakli","price":480,"unit":"per kg","available":true},{"id":"soya_chakli","name":"Soya Chakli","price":480,"unit":"per kg","available":true},{"id":"sakkar_para","name":"Sakkar Para","price":480,"unit":"per kg","available":true},{"id":"cholafali","name":"Cholafali","price":78,"unit":"per packet","available":true},{"id":"sadi_khajli","name":"Sadi Khajli","price":130,"unit":"per packet","available":true},{"id":"masala_khajali","name":"Masala Khajali","price":130,"unit":"per packet","available":true},{"id":"pani_puri_50","name":"Pani Puri (50 pcs)","price":65,"unit":"per pack","available":true},{"id":"pani_puri_100","name":"Pani Puri (100 pcs)","price":120,"unit":"per pack","available":true},{"id":"punjabi_samosa","name":"Punjabi Samosa","price":25,"unit":"per piece","available":true}]},{"id":"dhokala","name":"Dhokala","emoji":"🫓","description":"Steamed Gujarati delicacies, soft & fluffy","items":[{"id":"paneer_dhokala","name":"Paneer Dhokala","price":550,"unit":"per kg","available":true},{"id":"trirangi_dhokala","name":"Trirangi Dhokala","price":440,"unit":"per kg","available":true},{"id":"khaman_dhokala","name":"Khaman Dhokala","price":440,"unit":"per kg","available":true},{"id":"white_dhokala","name":"White Dhokala","price":440,"unit":"per kg","available":true},{"id":"mung_dhokala","name":"Mung Dhokala","price":440,"unit":"per kg","available":true},{"id":"damani_dhokala","name":"Damani Dhokala","price":440,"unit":"per kg","available":true},{"id":"khandvi","name":"Khandvi","price":440,"unit":"per kg","available":true},{"id":"patra","name":"Patra","price":440,"unit":"per kg","available":true}]},{"id":"waffers","name":"Waffers","emoji":"🍟","description":"Crispy banana & potato waffers","items":[{"id":"yellow_kela_waffer","name":"Yellow Kela Waffer","price":480,"unit":"per kg","available":true},{"id":"mari_kela_waffer","name":"Mari Kela Waffer","price":480,"unit":"per kg","available":true},{"id":"tamato_kela_waffer","name":"Tamato Kela Waffer","price":480,"unit":"per kg","available":true},{"id":"masala_kela_waffer","name":"Masala Kela Waffer","price":480,"unit":"per kg","available":true},{"id":"patato_waffer","name":"Patato Waffer","price":480,"unit":"per kg","available":true},{"id":"jali_waffer","name":"Jali Waffer","price":70,"unit":"per packet","available":true},{"id":"sada_jali_waffer","name":"Sada Jali Waffer","price":70,"unit":"per packet","available":true}]},{"id":"khakhra","name":"Khakhra","emoji":"🫓","description":"Special ghee khakhras, thin & crispy","items":[{"id":"sp_ghee_masala_khakhra","name":"SP Ghee Masala Khakhra","price":480,"unit":"per kg","available":true},{"id":"sp_ghee_methi_khakhra","name":"SP Ghee Methi Khakhra","price":480,"unit":"per kg","available":true},{"id":"sp_ghee_sada_khakhra","name":"SP Ghee Sada Khakhra","price":480,"unit":"per kg","available":true},{"id":"sp_ghee_jeera_khakhra","name":"SP Ghee Jeera Khakhra","price":480,"unit":"per kg","available":true},{"id":"sp_dahi_methi","name":"SP Dahi Methi","price":580,"unit":"per kg","available":true}]},{"id":"sunday_specials","name":"Sunday Specials","emoji":"🌟","description":"Available only on Sundays — come early!","items":[{"id":"kothamir_vadi","name":"Kothamir Vadi","price":440,"unit":"per kg","available":true},{"id":"kanda_samosa","name":"Kanda Samosa","price":24,"unit":"per piece","available":true},{"id":"batata_wada","name":"Batata Wada","price":24,"unit":"per piece","available":true},{"id":"greenpeas_samosa","name":"Greenpeas Samosa","price":33,"unit":"per piece","available":true},{"id":"jain_punjabi_samosa","name":"Jain Punjabi Samosa","price":30,"unit":"per piece","available":true}]}]};
+
+    // ── RENDER MENU ──
+    function renderMenu(data) {
+      const tabsEl = document.getElementById('catTabs');
+      const sectionsEl = document.getElementById('menuSections');
+      tabsEl.innerHTML = '';
+      sectionsEl.innerHTML = '';
+
+      data.categories.forEach((cat, i) => {
+        // Tab
+        const tab = document.createElement('button');
+        tab.className = 'cat-tab' + (i === 0 ? ' active' : '');
+        tab.dataset.cat = cat.id;
+        tab.innerHTML = `<span class="tab-emoji">${cat.emoji}</span>${cat.name}`;
+        tab.addEventListener('click', () => switchCat(cat.id));
+        tabsEl.appendChild(tab);
+
+        // Section
+        const sec = document.createElement('div');
+        sec.className = 'cat-section' + (i === 0 ? ' active' : '');
+        sec.id = 'cat-' + cat.id;
+
+        let html = `<p class="cat-desc">${cat.description}</p>`;
+        if (cat.id === 'sunday_specials') {
+          html += `<div class="sunday-badge">⭐ Available Sundays Only</div>`;
+        }
+        html += `<div class="menu-grid">`;
+
+        cat.items.forEach(item => {
+          if (!item.available) return;
+          html += `
+            <div class="menu-item">
+              <div class="item-info">
+                <div class="item-name">${item.name}</div>
+                <div class="item-unit">${item.unit}</div>
+              </div>
+              <div class="item-price">
+                <span class="price-amt">${item.price}</span>
+              </div>
+            </div>`;
+        });
+
+        html += `</div>`;
+        sec.innerHTML = html;
+        sectionsEl.appendChild(sec);
+      });
+    }
+
+    function switchCat(id) {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === id));
+      document.querySelectorAll('.cat-section').forEach(s => s.classList.toggle('active', s.id === 'cat-' + id));
+    }
+
+    // In production: fetch('/menu.json').then(r=>r.json()).then(renderMenu);
+    renderMenu(MENU_DATA);
+
+    // ── NAVBAR SCROLL ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── HAMBURGER ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }
+
+    // ── SCROLL REVEAL ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

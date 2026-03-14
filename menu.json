@@ -1,0 +1,116 @@
+{
+  "categories": [
+    {
+      "id": "farsan",
+      "name": "Farsan",
+      "emoji": "🥨",
+      "description": "Freshly made Gujarati savoury snacks",
+      "unit_label": "per kg",
+      "items": [
+        { "id": "jalebi", "name": "Jalebi", "price": 480, "unit": "per kg", "available": true },
+        { "id": "bhavanagri_ghathiya", "name": "Bhavanagri Ghathiya", "price": 480, "unit": "per kg", "available": true },
+        { "id": "makhanaya_ghathiya", "name": "Makhanaya Ghathiya", "price": 480, "unit": "per kg", "available": true },
+        { "id": "fafada_ghathiya", "name": "Fafada Ghathiya", "price": 480, "unit": "per kg", "available": true },
+        { "id": "vanela_ghathiya", "name": "Vanela Ghathiya", "price": 480, "unit": "per kg", "available": true },
+        { "id": "teekha_ghathiya", "name": "Teekha Ghathiya", "price": 480, "unit": "per kg", "available": true },
+        { "id": "papadi", "name": "Papadi", "price": 480, "unit": "per kg", "available": true },
+        { "id": "nylone_sev", "name": "Nylone Sev", "price": 480, "unit": "per kg", "available": true },
+        { "id": "medium_sev", "name": "Medium Sev", "price": 480, "unit": "per kg", "available": true },
+        { "id": "teekha_sev", "name": "Teekha Sev", "price": 480, "unit": "per kg", "available": true },
+        { "id": "salted_bundi", "name": "Salted Bundi", "price": 480, "unit": "per kg", "available": true },
+        { "id": "sweet_bundi", "name": "Sweet Bundi", "price": 480, "unit": "per kg", "available": true },
+        { "id": "masala_bundi", "name": "Masala Bundi", "price": 480, "unit": "per kg", "available": true },
+        { "id": "nadiyadi_bhusu", "name": "Nadiyadi Bhusu", "price": 480, "unit": "per kg", "available": true },
+        { "id": "manglori_bhusu", "name": "Manglori Bhusu", "price": 480, "unit": "per kg", "available": true },
+        { "id": "pakwan", "name": "Pakwan", "price": 480, "unit": "per kg", "available": true },
+        { "id": "diet_chevda", "name": "Diet Chevda", "price": 480, "unit": "per kg", "available": true },
+        { "id": "corn_chevda", "name": "Corn Chevda", "price": 480, "unit": "per kg", "available": true },
+        { "id": "farari_chevda", "name": "Farari Chevda", "price": 480, "unit": "per kg", "available": true },
+        { "id": "mix_farsan", "name": "Mix Farsan", "price": 480, "unit": "per kg", "available": true },
+        { "id": "chana_jor", "name": "Chana Jor", "price": 480, "unit": "per kg", "available": true },
+        { "id": "big_chana_jor", "name": "Big Chana Jor", "price": 480, "unit": "per kg", "available": true },
+        { "id": "sp_mix_farsan", "name": "SP Mix Farsan", "price": 480, "unit": "per kg", "available": true },
+        { "id": "chana_dal", "name": "Chana Dal", "price": 480, "unit": "per kg", "available": true },
+        { "id": "mung_dal", "name": "Mung Dal", "price": 480, "unit": "per kg", "available": true },
+        { "id": "jeera_puri", "name": "Jeera Puri", "price": 480, "unit": "per kg", "available": true },
+        { "id": "methi_puri", "name": "Methi Puri", "price": 480, "unit": "per kg", "available": true },
+        { "id": "bhel_puri", "name": "Bhel Puri", "price": 480, "unit": "per kg", "available": true },
+        { "id": "bhakarwadi", "name": "Bhakarwadi", "price": 480, "unit": "per kg", "available": true },
+        { "id": "patice", "name": "Patice", "price": 480, "unit": "per kg", "available": true },
+        { "id": "kachori", "name": "Kachori", "price": 480, "unit": "per kg", "available": true },
+        { "id": "patti_samosa", "name": "Patti Samosa", "price": 480, "unit": "per kg", "available": true },
+        { "id": "chinese_samosa", "name": "Chinese Samosa", "price": 480, "unit": "per kg", "available": true },
+        { "id": "masala_chakli", "name": "Masala Chakli", "price": 480, "unit": "per kg", "available": true },
+        { "id": "soya_chakli", "name": "Soya Chakli", "price": 480, "unit": "per kg", "available": true },
+        { "id": "sakkar_para", "name": "Sakkar Para", "price": 480, "unit": "per kg", "available": true },
+        { "id": "cholafali", "name": "Cholafali", "price": 78, "unit": "per packet", "available": true },
+        { "id": "sadi_khajli", "name": "Sadi Khajli", "price": 130, "unit": "per packet", "available": true },
+        { "id": "masala_khajali", "name": "Masala Khajali", "price": 130, "unit": "per packet", "available": true },
+        { "id": "pani_puri_50", "name": "Pani Puri (50 pcs)", "price": 65, "unit": "per pack", "available": true },
+        { "id": "pani_puri_100", "name": "Pani Puri (100 pcs)", "price": 120, "unit": "per pack", "available": true },
+        { "id": "punjabi_samosa", "name": "Punjabi Samosa", "price": 25, "unit": "per piece", "available": true }
+      ]
+    },
+    {
+      "id": "dhokala",
+      "name": "Dhokala",
+      "emoji": "🫓",
+      "description": "Steamed Gujarati delicacies, soft & fluffy",
+      "unit_label": "per kg",
+      "items": [
+        { "id": "paneer_dhokala", "name": "Paneer Dhokala", "price": 550, "unit": "per kg", "available": true },
+        { "id": "trirangi_dhokala", "name": "Trirangi Dhokala", "price": 440, "unit": "per kg", "available": true },
+        { "id": "khaman_dhokala", "name": "Khaman Dhokala", "price": 440, "unit": "per kg", "available": true },
+        { "id": "white_dhokala", "name": "White Dhokala", "price": 440, "unit": "per kg", "available": true },
+        { "id": "mung_dhokala", "name": "Mung Dhokala", "price": 440, "unit": "per kg", "available": true },
+        { "id": "damani_dhokala", "name": "Damani Dhokala", "price": 440, "unit": "per kg", "available": true },
+        { "id": "khandvi", "name": "Khandvi", "price": 440, "unit": "per kg", "available": true },
+        { "id": "patra", "name": "Patra", "price": 440, "unit": "per kg", "available": true }
+      ]
+    },
+    {
+      "id": "waffers",
+      "name": "Waffers",
+      "emoji": "🍟",
+      "description": "Crispy banana & potato waffers",
+      "unit_label": "per kg",
+      "items": [
+        { "id": "yellow_kela_waffer", "name": "Yellow Kela Waffer", "price": 480, "unit": "per kg", "available": true },
+        { "id": "mari_kela_waffer", "name": "Mari Kela Waffer", "price": 480, "unit": "per kg", "available": true },
+        { "id": "tamato_kela_waffer", "name": "Tamato Kela Waffer", "price": 480, "unit": "per kg", "available": true },
+        { "id": "masala_kela_waffer", "name": "Masala Kela Waffer", "price": 480, "unit": "per kg", "available": true },
+        { "id": "patato_waffer", "name": "Patato Waffer", "price": 480, "unit": "per kg", "available": true },
+        { "id": "jali_waffer", "name": "Jali Waffer", "price": 70, "unit": "per packet", "available": true },
+        { "id": "sada_jali_waffer", "name": "Sada Jali Waffer", "price": 70, "unit": "per packet", "available": true }
+      ]
+    },
+    {
+      "id": "khakhra",
+      "name": "Khakhra",
+      "emoji": "🫓",
+      "description": "Special ghee khakhras, thin & crispy",
+      "unit_label": "per kg",
+      "items": [
+        { "id": "sp_ghee_masala_khakhra", "name": "SP Ghee Masala Khakhra", "price": 480, "unit": "per kg", "available": true },
+        { "id": "sp_ghee_methi_khakhra", "name": "SP Ghee Methi Khakhra", "price": 480, "unit": "per kg", "available": true },
+        { "id": "sp_ghee_sada_khakhra", "name": "SP Ghee Sada Khakhra", "price": 480, "unit": "per kg", "available": true },
+        { "id": "sp_ghee_jeera_khakhra", "name": "SP Ghee Jeera Khakhra", "price": 480, "unit": "per kg", "available": true },
+        { "id": "sp_dahi_methi", "name": "SP Dahi Methi", "price": 580, "unit": "per kg", "available": true }
+      ]
+    },
+    {
+      "id": "sunday_specials",
+      "name": "Sunday Specials",
+      "emoji": "🌟",
+      "description": "Available only on Sundays — come early!",
+      "unit_label": "varies",
+      "items": [
+        { "id": "kothamir_vadi", "name": "Kothamir Vadi", "price": 440, "unit": "per kg", "available": true },
+        { "id": "kanda_samosa", "name": "Kanda Samosa", "price": 24, "unit": "per piece", "available": true },
+        { "id": "batata_wada", "name": "Batata Wada", "price": 24, "unit": "per piece", "available": true },
+        { "id": "greenpeas_samosa", "name": "Greenpeas Samosa", "price": 33, "unit": "per piece", "available": true },
+        { "id": "jain_punjabi_samosa", "name": "Jain Punjabi Samosa", "price": 30, "unit": "per piece", "available": true }
+      ]
+    }
+  ]
+}
